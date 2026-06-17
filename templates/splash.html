@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-center min-vh-100">
+  <div class="text-center splash-card">
+    <div class="logo-ring mb-4">
+      <i class="bi bi-shield-check"></i>
+    </div>
+    <h1 class="fw-bold text-glow mb-2">FraudTrack</h1>
+    <p class="soft-text fs-5 mb-0">Detecting fraud before it costs millions</p>
+  </div>
+</div>
+
+<style>
+.min-vh-100 {
+  min-height: calc(100vh - 140px);
+}
+.splash-card {
+  padding: 3rem 4rem;
+  border-radius: 24px;
+  background: rgba(18, 17, 26, 0.85);
+  border: 1px solid rgba(216, 150, 255, 0.25);
+  box-shadow: 0 0 40px rgba(216, 150, 255, 0.25);
+  animation: splashIn 1s ease forwards, splashOut 1s ease forwards 2s;
+}
+.logo-ring {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 2.4rem;
+  color: #120a1e;
+  background: linear-gradient(135deg, #d896ff, #8e39ff);
+  box-shadow: 0 0 24px rgba(216, 150, 255, 0.5);
+}
+@keyframes splashIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes splashOut {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.98); }
+}
+</style>
+
+<script>
+  setTimeout(() => {
+    window.location.href = "{{ url_for('home') }}";
+  }, 3000);
+</script>
+{% endblock %}

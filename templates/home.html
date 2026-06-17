@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-surface rounded-4 p-5 mb-5 fade-in">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <h1 class="display-5 fw-bold mb-3 text-glow">FraudTrack AI</h1>
+      <p class="lead soft-text mb-4">
+        Detecting fraud before it costs millions. FraudTrack blends machine learning and expert review to
+        keep claims honest, fast, and trustworthy.
+      </p>
+      <div class="d-flex flex-wrap gap-3">
+        {% if current_user %}
+          <a class="btn btn-primary btn-lg" href="{{ url_for('route_after_login') }}">Start Claim Process</a>
+        {% else %}
+          <a class="btn btn-primary btn-lg" href="{{ url_for('login') }}">Start Claim Process</a>
+        {% endif %}
+        <a class="btn btn-outline-glow btn-lg" href="{{ url_for('about') }}">Learn More</a>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card section-glow p-4">
+        <h5 class="fw-bold mb-3">Live Insight Snapshot</h5>
+        <p class="soft-text mb-3">Secure, role-based workflow for real-world investigation teams.</p>
+        <div class="d-flex justify-content-between">
+          <div>
+            <div class="small soft-text">Risk Detection</div>
+            <div class="fw-bold">AI + Analyst</div>
+          </div>
+          <div>
+            <div class="small soft-text">Claim Flow</div>
+            <div class="fw-bold">Submit → Review</div>
+          </div>
+          <div>
+            <div class="small soft-text">Outcome</div>
+            <div class="fw-bold">Approve / Reject</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mb-5">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card p-4 lift-on-hover">
+        <div class="d-flex align-items-center gap-3">
+          <div class="icon-bubble bg-dark text-glow">
+            <i class="bi bi-upload"></i>
+          </div>
+          <div>
+            <h6 class="fw-bold mb-1">Submit</h6>
+            <p class="soft-text mb-0">Users submit claim details securely.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-4 lift-on-hover">
+        <div class="d-flex align-items-center gap-3">
+          <div class="icon-bubble bg-dark text-glow">
+            <i class="bi bi-cpu"></i>
+          </div>
+          <div>
+            <h6 class="fw-bold mb-1">Analyze</h6>
+            <p class="soft-text mb-0">ML model assists analyst review.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-4 lift-on-hover">
+        <div class="d-flex align-items-center gap-3">
+          <div class="icon-bubble bg-dark text-glow">
+            <i class="bi bi-check2-circle"></i>
+          </div>
+          <div>
+            <h6 class="fw-bold mb-1">Decision</h6>
+            <p class="soft-text mb-0">Approve or reject with confidence.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mb-5">
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="card p-4 section-glow h-100">
+        <h4 class="fw-bold mb-3">Why Choose Us</h4>
+        <ul class="list-unstyled mb-0">
+          <li class="mb-3"><i class="bi bi-shield-check me-2"></i>Defense-grade risk detection.</li>
+          <li class="mb-3"><i class="bi bi-lightning-charge me-2"></i>Faster investigations with ML-assisted triage.</li>
+          <li class="mb-3"><i class="bi bi-diagram-3 me-2"></i>Clear audit trail across teams.</li>
+          <li class="mb-0"><i class="bi bi-lock me-2"></i>Role-based access for compliance.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card p-4 section-glow h-100">
+        <h4 class="fw-bold mb-3">Key Features</h4>
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="small soft-text">Smart claims intake</div>
+            <div class="fw-bold">User-friendly forms</div>
+          </div>
+          <div class="col-6">
+            <div class="small soft-text">Analyst workflow</div>
+            <div class="fw-bold">ML decision support</div>
+          </div>
+          <div class="col-6">
+            <div class="small soft-text">Admin export</div>
+            <div class="fw-bold">Genuine claims CSV</div>
+          </div>
+          <div class="col-6">
+            <div class="small soft-text">Secure access</div>
+            <div class="fw-bold">MongoDB + RBAC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-100">
+  <div class="col-md-7 col-lg-6">
+    <div class="card p-4 section-glow auth-card">
+      <h3 class="fw-bold mb-3 text-glow">Add Analyst</h3>
+      <p class="soft-text mb-4">Create a secure analyst account for claim review.</p>
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label">Name</label>
+          <input name="name" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input name="email" type="email" class="form-control" required />
+        </div>
+        <div class="mb-4">
+          <label class="form-label">Password</label>
+          <input name="password" type="password" class="form-control" required />
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Create Analyst</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

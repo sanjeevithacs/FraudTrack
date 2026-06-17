@@ -1,0 +1,8 @@
+backend/fraudtrack.db
+model/fraud_model.joblib
+model/model_meta.json
+__pycache__/
+*.pyc
+*.pyo
+.env
+static/uploads/

@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <div class="card p-4 section-glow">
+      <div class="mb-4">
+        <h3 class="fw-bold mb-1">Submit Claim</h3>
+        <p class="soft-text mb-0">Provide claim details for verification and review.</p>
+      </div>
+
+      <form method="post" action="{{ url_for('submit_claim') }}" class="claim-form">
+        <div class="row g-3">
+          <div class="col-12">
+            <h5 class="fw-bold">Basic Details</h5>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Age</label>
+            <input name="age" type="number" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Gender</label>
+            <select name="insured_sex" class="form-select" required>
+              <option value="MALE">Male</option>
+              <option value="FEMALE">Female</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">State</label>
+            <select name="policy_state" class="form-select" required>
+              <option value="OH">OH</option>
+              <option value="IN">IN</option>
+              <option value="IL">IL</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Months as Customer</label>
+            <input name="months_as_customer" type="number" class="form-control" required />
+          </div>
+
+          <div class="col-12 mt-3">
+            <h5 class="fw-bold">Incident Details</h5>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Incident Date</label>
+            <input name="incident_date" type="date" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Incident Type</label>
+            <select name="incident_type" class="form-select" required>
+              <option value="Single Vehicle Collision">Single Vehicle Collision</option>
+              <option value="Multi-vehicle Collision">Multi-vehicle Collision</option>
+              <option value="Parked Car">Parked Car</option>
+              <option value="Vehicle Theft">Vehicle Theft</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Collision Type</label>
+            <select name="collision_type" class="form-select" required>
+              <option value="Front Collision">Front Collision</option>
+              <option value="Rear Collision">Rear Collision</option>
+              <option value="Side Collision">Side Collision</option>
+              <option value="?">Unknown</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Damage Type</label>
+            <select name="incident_severity" class="form-select" required>
+              <option value="Minor Damage">Minor Damage</option>
+              <option value="Major Damage">Major Damage</option>
+              <option value="Total Loss">Total Loss</option>
+              <option value="Trivial Damage">Trivial Damage</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Police Report</label>
+            <select name="police_report_available" class="form-select" required>
+              <option value="NO">No</option>
+              <option value="YES">Yes</option>
+              <option value="?">Unknown</option>
+            </select>
+          </div>
+
+          <div class="col-12 mt-3">
+            <h5 class="fw-bold">Vehicle Information</h5>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Vehicle Make</label>
+            <select name="auto_make" class="form-select" required>
+              <option value="Ford">Ford</option>
+              <option value="Accura">Accura</option>
+              <option value="Audi">Audi</option>
+              <option value="BMW">BMW</option>
+              <option value="Chevrolet">Chevrolet</option>
+              <option value="Dodge">Dodge</option>
+              <option value="Honda">Honda</option>
+              <option value="Jeep">Jeep</option>
+              <option value="Mercedes">Mercedes</option>
+              <option value="Nissan">Nissan</option>
+              <option value="Saab">Saab</option>
+              <option value="Suburu">Suburu</option>
+              <option value="Toyota">Toyota</option>
+              <option value="Volkswagen">Volkswagen</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Vehicle Model</label>
+            <select name="auto_model" class="form-select" required>
+              <option value="Fusion">Fusion</option>
+              <option value="3 Series">3 Series</option>
+              <option value="92x">92x</option>
+              <option value="93">93</option>
+              <option value="95">95</option>
+              <option value="A3">A3</option>
+              <option value="A5">A5</option>
+              <option value="Accord">Accord</option>
+              <option value="C300">C300</option>
+              <option value="CRV">CRV</option>
+              <option value="Camry">Camry</option>
+              <option value="Civic">Civic</option>
+              <option value="Corolla">Corolla</option>
+              <option value="E400">E400</option>
+              <option value="Escape">Escape</option>
+              <option value="F150">F150</option>
+              <option value="Forrestor">Forrestor</option>
+              <option value="Grand Cherokee">Grand Cherokee</option>
+              <option value="Highlander">Highlander</option>
+              <option value="Impreza">Impreza</option>
+              <option value="Jetta">Jetta</option>
+              <option value="Legacy">Legacy</option>
+              <option value="M5">M5</option>
+              <option value="MDX">MDX</option>
+              <option value="ML350">ML350</option>
+              <option value="Malibu">Malibu</option>
+              <option value="Maxima">Maxima</option>
+              <option value="Neon">Neon</option>
+              <option value="Passat">Passat</option>
+              <option value="Pathfinder">Pathfinder</option>
+              <option value="RAM">RAM</option>
+              <option value="RSX">RSX</option>
+              <option value="Silverado">Silverado</option>
+              <option value="TL">TL</option>
+              <option value="Tahoe">Tahoe</option>
+              <option value="Ultima">Ultima</option>
+              <option value="Wrangler">Wrangler</option>
+              <option value="X5">X5</option>
+              <option value="X6">X6</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Vehicle Year</label>
+            <input name="auto_year" type="number" class="form-control" required />
+          </div>
+
+          <div class="col-12 mt-3">
+            <h5 class="fw-bold">Claim Details</h5>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Total Claim Amount</label>
+            <input name="total_claim_amount" type="number" class="form-control" required />
+            <small class="soft-text">Enter claim amount in USD</small>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Injury Claim</label>
+            <input name="injury_claim" type="number" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Property Claim</label>
+            <input name="property_claim" type="number" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Vehicle Claim</label>
+            <input name="vehicle_claim" type="number" class="form-control" required />
+          </div>
+        </div>
+
+        <input type="hidden" name="policy_csl" value="250/500" />
+        <input type="hidden" name="policy_deductable" value="1000" />
+        <input type="hidden" name="policy_annual_premium" value="1200" />
+        <input type="hidden" name="umbrella_limit" value="0" />
+        <input type="hidden" name="insured_education_level" value="College" />
+        <input type="hidden" name="insured_occupation" value="adm-clerical" />
+        <input type="hidden" name="insured_hobbies" value="reading" />
+        <input type="hidden" name="insured_relationship" value="other-relative" />
+        <input type="hidden" name="capital_gains" value="0" />
+        <input type="hidden" name="capital_loss" value="0" />
+        <input type="hidden" name="authorities_contacted" value="Police" />
+        <input type="hidden" name="incident_hour_of_the_day" value="12" />
+        <input type="hidden" name="number_of_vehicles_involved" value="1" />
+        <input type="hidden" name="property_damage" value="NO" />
+        <input type="hidden" name="bodily_injuries" value="0" />
+        <input type="hidden" name="witnesses" value="0" />
+
+        <div class="mt-4 d-flex align-items-center gap-3">
+          <button class="btn btn-primary btn-lg" type="submit">Submit Claim</button>
+          <span class="soft-text">Under verification after submission.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

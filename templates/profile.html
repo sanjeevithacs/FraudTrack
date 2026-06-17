@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card p-4 section-glow text-center">
+      <div class="profile-upload mx-auto mb-4" title="Click to update profile photo">
+        <img
+          id="profilePreview"
+          src="{% if user.profile_image %}{{ url_for('static', filename=user.profile_image) }}{% else %}{{ url_for('static', filename='img/default-avatar.svg') }}{% endif %}"
+          alt="Profile"
+        />
+        <div class="edit-badge">
+          <i class="bi bi-camera"></i>
+        </div>
+        <input type="file" id="profileInput" name="profile_image" accept="image/*" />
+      </div>
+
+      <h3 class="fw-bold mb-1">{{ user.name }}</h3>
+      <p class="soft-text mb-2">{{ user.email }}</p>
+      <div class="role-badge-wrap mb-4">
+        {% if user.role == "admin" %}
+          <span class="badge role-badge role-admin"><i class="bi bi-crown me-1"></i>ADMIN</span>
+        {% elif user.role == "analyst" %}
+          <span class="badge role-badge role-analyst"><i class="bi bi-graph-up me-1"></i>ANALYST</span>
+        {% else %}
+          <span class="badge role-badge role-user"><i class="bi bi-person me-1"></i>USER</span>
+        {% endif %}
+      </div>
+
+      <form method="post" enctype="multipart/form-data" class="text-start">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Name</label>
+            <input name="name" class="form-control" value="{{ user.name }}" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input name="email" class="form-control" value="{{ user.email }}" />
+          </div>
+        </div>
+        <div class="mt-4">
+          <button class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+.profile-upload {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(216, 150, 255, 0.6);
+  box-shadow: 0 0 18px rgba(216, 150, 255, 0.35);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.profile-upload:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 28px rgba(216, 150, 255, 0.55);
+}
+.profile-upload img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.profile-upload input {
+  display: none;
+}
+.edit-badge {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #111018;
+  border: 1px solid rgba(216, 150, 255, 0.6);
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  box-shadow: 0 0 12px rgba(216, 150, 255, 0.3);
+}
+.role-badge-wrap {
+  display: flex;
+  justify-content: center;
+}
+.role-badge {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.role-user {
+  background: rgba(13, 110, 253, 0.2);
+  color: #7db3ff;
+  border: 1px solid rgba(13, 110, 253, 0.5);
+}
+.role-analyst {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+  border: 1px solid rgba(255, 193, 7, 0.5);
+}
+.role-admin {
+  background: rgba(220, 53, 69, 0.2);
+  color: #ff6b81;
+  border: 1px solid rgba(220, 53, 69, 0.5);
+}
+</style>
+
+<script>
+  const uploadBox = document.querySelector(".profile-upload");
+  const fileInput = document.getElementById("profileInput");
+  const preview = document.getElementById("profilePreview");
+
+  if (uploadBox && fileInput) {
+    uploadBox.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        preview.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+
+      const formData = new FormData();
+      formData.append("profile_image", file);
+      const response = await fetch("{{ url_for('upload_profile_image') }}", {
+        method: "POST",
+        body: formData,
+      });
+      if (response.ok) {
+        const data = await response.json();
+        if (data.image_url) {
+          preview.src = data.image_url;
+        }
+      }
+    });
+  }
+</script>
+{% endblock %}

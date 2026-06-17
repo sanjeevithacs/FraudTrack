@@ -1,0 +1,352 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card shadow-sm border-0 rounded-4 p-4">
+      <h4 class="fw-bold text-primary">Claim details</h4>
+      <p class="text-muted">Fill in a few quick details or try the sample claim below.</p>
+      <form id="prediction-form">
+        <div class="row g-3">
+          <div class="col-12">
+            <h6 class="fw-bold text-uppercase text-muted mb-1">Policy & Customer</h6>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Months As Customer</label>
+            <input type="number" class="form-control" name="months_as_customer" min="0" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Age</label>
+            <input type="number" class="form-control" name="age" min="16" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Policy State</label>
+            <select class="form-select" name="policy_state" required>
+              <option value="OH" selected>OH</option>
+              <option value="IN">IN</option>
+              <option value="IL">IL</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Policy CSL</label>
+            <select class="form-select" name="policy_csl" required>
+              <option value="100/300">100/300</option>
+              <option value="250/500" selected>250/500</option>
+              <option value="500/1000">500/1000</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Policy Deductable</label>
+            <input type="number" class="form-control" name="policy_deductable" min="0" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Annual Premium</label>
+            <input type="number" class="form-control" name="policy_annual_premium" step="0.01" min="0" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Umbrella Limit</label>
+            <input type="number" class="form-control" name="umbrella_limit" min="0" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Insured Sex</label>
+            <select class="form-select" name="insured_sex" required>
+              <option value="MALE" selected>MALE</option>
+              <option value="FEMALE">FEMALE</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Education Level</label>
+            <select class="form-select" name="insured_education_level" required>
+              <option value="High School">High School</option>
+              <option value="Associate">Associate</option>
+              <option value="College" selected>College</option>
+              <option value="Masters">Masters</option>
+              <option value="PhD">PhD</option>
+              <option value="JD">JD</option>
+              <option value="MD">MD</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Occupation</label>
+            <select class="form-select" name="insured_occupation" required>
+              <option value="adm-clerical" selected>adm-clerical</option>
+              <option value="armed-forces">armed-forces</option>
+              <option value="craft-repair">craft-repair</option>
+              <option value="exec-managerial">exec-managerial</option>
+              <option value="farming-fishing">farming-fishing</option>
+              <option value="handlers-cleaners">handlers-cleaners</option>
+              <option value="machine-op-inspct">machine-op-inspct</option>
+              <option value="other-service">other-service</option>
+              <option value="priv-house-serv">priv-house-serv</option>
+              <option value="prof-specialty">prof-specialty</option>
+              <option value="protective-serv">protective-serv</option>
+              <option value="sales">sales</option>
+              <option value="tech-support">tech-support</option>
+              <option value="transport-moving">transport-moving</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Hobbies</label>
+            <select class="form-select" name="insured_hobbies" required>
+              <option value="reading" selected>reading</option>
+              <option value="base-jumping">base-jumping</option>
+              <option value="basketball">basketball</option>
+              <option value="board-games">board-games</option>
+              <option value="bungie-jumping">bungie-jumping</option>
+              <option value="camping">camping</option>
+              <option value="chess">chess</option>
+              <option value="cross-fit">cross-fit</option>
+              <option value="dancing">dancing</option>
+              <option value="exercise">exercise</option>
+              <option value="golf">golf</option>
+              <option value="hiking">hiking</option>
+              <option value="kayaking">kayaking</option>
+              <option value="movies">movies</option>
+              <option value="paintball">paintball</option>
+              <option value="polo">polo</option>
+              <option value="skydiving">skydiving</option>
+              <option value="sleeping">sleeping</option>
+              <option value="video-games">video-games</option>
+              <option value="yachting">yachting</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Relationship</label>
+            <select class="form-select" name="insured_relationship" required>
+              <option value="other-relative" selected>other-relative</option>
+              <option value="husband">husband</option>
+              <option value="not-in-family">not-in-family</option>
+              <option value="own-child">own-child</option>
+              <option value="unmarried">unmarried</option>
+              <option value="wife">wife</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Capital Gains</label>
+            <input type="number" class="form-control" name="capital_gains" step="1" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Capital Loss</label>
+            <input type="number" class="form-control" name="capital_loss" step="1" />
+          </div>
+
+          <div class="col-12 mt-2">
+            <h6 class="fw-bold text-uppercase text-muted mb-1">Incident Details</h6>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Incident Date</label>
+            <input type="date" class="form-control" name="incident_date" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Incident Type</label>
+            <select class="form-select" name="incident_type" required>
+              <option value="Single Vehicle Collision" selected>Single Vehicle Collision</option>
+              <option value="Multi-vehicle Collision">Multi-vehicle Collision</option>
+              <option value="Parked Car">Parked Car</option>
+              <option value="Vehicle Theft">Vehicle Theft</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Collision Type</label>
+            <select class="form-select" name="collision_type" required>
+              <option value="Front Collision" selected>Front Collision</option>
+              <option value="Rear Collision">Rear Collision</option>
+              <option value="Side Collision">Side Collision</option>
+              <option value="?">Unknown</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Incident Severity</label>
+            <select class="form-select" name="incident_severity" required>
+              <option value="Minor Damage" selected>Minor Damage</option>
+              <option value="Major Damage">Major Damage</option>
+              <option value="Total Loss">Total Loss</option>
+              <option value="Trivial Damage">Trivial Damage</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Authorities Contacted</label>
+            <select class="form-select" name="authorities_contacted" required>
+              <option value="Police" selected>Police</option>
+              <option value="Ambulance">Ambulance</option>
+              <option value="Fire">Fire</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Incident State</label>
+            <select class="form-select" name="incident_state" required>
+              <option value="OH" selected>OH</option>
+              <option value="NC">NC</option>
+              <option value="NY">NY</option>
+              <option value="PA">PA</option>
+              <option value="SC">SC</option>
+              <option value="VA">VA</option>
+              <option value="WV">WV</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Incident City</label>
+            <select class="form-select" name="incident_city" required>
+              <option value="Columbus" selected>Columbus</option>
+              <option value="Arlington">Arlington</option>
+              <option value="Hillsdale">Hillsdale</option>
+              <option value="Northbend">Northbend</option>
+              <option value="Northbrook">Northbrook</option>
+              <option value="Riverwood">Riverwood</option>
+              <option value="Springfield">Springfield</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Incident Hour (0-23)</label>
+            <input type="number" class="form-control" name="incident_hour_of_the_day" min="0" max="23" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Vehicles Involved</label>
+            <input type="number" class="form-control" name="number_of_vehicles_involved" min="1" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Property Damage</label>
+            <select class="form-select" name="property_damage" required>
+              <option value="NO" selected>NO</option>
+              <option value="YES">YES</option>
+              <option value="?">Unknown</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Police Report Available</label>
+            <select class="form-select" name="police_report_available" required>
+              <option value="NO" selected>NO</option>
+              <option value="YES">YES</option>
+              <option value="?">Unknown</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Bodily Injuries</label>
+            <input type="number" class="form-control" name="bodily_injuries" min="0" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Witnesses</label>
+            <input type="number" class="form-control" name="witnesses" min="0" required />
+          </div>
+
+          <div class="col-12 mt-2">
+            <h6 class="fw-bold text-uppercase text-muted mb-1">Vehicle & Claim</h6>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Auto Make</label>
+            <select class="form-select" name="auto_make" required>
+              <option value="Ford" selected>Ford</option>
+              <option value="Accura">Accura</option>
+              <option value="Audi">Audi</option>
+              <option value="BMW">BMW</option>
+              <option value="Chevrolet">Chevrolet</option>
+              <option value="Dodge">Dodge</option>
+              <option value="Honda">Honda</option>
+              <option value="Jeep">Jeep</option>
+              <option value="Mercedes">Mercedes</option>
+              <option value="Nissan">Nissan</option>
+              <option value="Saab">Saab</option>
+              <option value="Suburu">Suburu</option>
+              <option value="Toyota">Toyota</option>
+              <option value="Volkswagen">Volkswagen</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Auto Model</label>
+            <select class="form-select" name="auto_model" required>
+              <option value="Fusion" selected>Fusion</option>
+              <option value="3 Series">3 Series</option>
+              <option value="92x">92x</option>
+              <option value="93">93</option>
+              <option value="95">95</option>
+              <option value="A3">A3</option>
+              <option value="A5">A5</option>
+              <option value="Accord">Accord</option>
+              <option value="C300">C300</option>
+              <option value="CRV">CRV</option>
+              <option value="Camry">Camry</option>
+              <option value="Civic">Civic</option>
+              <option value="Corolla">Corolla</option>
+              <option value="E400">E400</option>
+              <option value="Escape">Escape</option>
+              <option value="F150">F150</option>
+              <option value="Forrestor">Forrestor</option>
+              <option value="Grand Cherokee">Grand Cherokee</option>
+              <option value="Highlander">Highlander</option>
+              <option value="Impreza">Impreza</option>
+              <option value="Jetta">Jetta</option>
+              <option value="Legacy">Legacy</option>
+              <option value="M5">M5</option>
+              <option value="MDX">MDX</option>
+              <option value="ML350">ML350</option>
+              <option value="Malibu">Malibu</option>
+              <option value="Maxima">Maxima</option>
+              <option value="Neon">Neon</option>
+              <option value="Passat">Passat</option>
+              <option value="Pathfinder">Pathfinder</option>
+              <option value="RAM">RAM</option>
+              <option value="RSX">RSX</option>
+              <option value="Silverado">Silverado</option>
+              <option value="TL">TL</option>
+              <option value="Tahoe">Tahoe</option>
+              <option value="Ultima">Ultima</option>
+              <option value="Wrangler">Wrangler</option>
+              <option value="X5">X5</option>
+              <option value="X6">X6</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Auto Year</label>
+            <input type="number" class="form-control" name="auto_year" min="1980" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Total Claim Amount</label>
+            <input type="number" class="form-control" name="total_claim_amount" step="0.01" min="0" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Injury Claim</label>
+            <input type="number" class="form-control" name="injury_claim" step="0.01" min="0" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Property Claim</label>
+            <input type="number" class="form-control" name="property_claim" step="0.01" min="0" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Vehicle Claim</label>
+            <input type="number" class="form-control" name="vehicle_claim" step="0.01" min="0" required />
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-lightning-charge"></i> Predict
+          </button>
+          <button type="button" id="sample-btn" class="btn btn-outline-primary">
+            <i class="bi bi-magic"></i> Use Sample Claim
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card shadow-sm border-0 rounded-4 p-4 mb-4">
+      <h5 class="fw-bold text-primary">Upload CSV (bulk predictions)</h5>
+      <p class="text-muted small">
+        CSV must include the same columns as the form (policy, incident, and claim fields from the new dataset).
+      </p>
+      <form id="upload-form" enctype="multipart/form-data">
+        <input type="file" class="form-control" name="file" accept=".csv" required />
+        <button class="btn btn-outline-primary w-100 mt-3">
+          <i class="bi bi-upload"></i> Upload & Download Results
+        </button>
+      </form>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-4 p-4" id="result-card">
+      <h5 class="fw-bold text-primary">Prediction result</h5>
+      <div id="result-content" class="text-muted">
+        Submit a claim to see the result here.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

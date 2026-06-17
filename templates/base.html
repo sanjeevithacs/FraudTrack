@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FraudTrack | Insurance Claim Fraud Detection</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+
+<body>
+
+  <!-- 🔝 NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark glass-nav">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-glow" href="{{ url_for('home') }}">
+        <i class="bi bi-shield-check"></i> FraudTrack
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}">Home</a></li>
+
+          {% if not current_user %}
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('features') }}">Features</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
+            <li class="nav-item">
+              <a class="btn btn-outline-glow" href="{{ url_for('register') }}">Register</a>
+            </li>
+
+          {% else %}
+
+            {% if current_role == "user" %}
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('submit_claim') }}">Submit Claim</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('my_claims') }}">My Claims</a></li>
+
+            {% elif current_role == "analyst" %}
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('analyst_dashboard') }}">Dashboard</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('review_claims') }}">Review Claims</a></li>
+
+            {% elif current_role == "admin" %}
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('add_analyst') }}">Add Analyst</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('manage_users') }}">Users</a></li>
+              <li class="nav-item"><a class="nav-link" href="{{ url_for('genuine_claims') }}">Genuine Claims</a></li>
+            {% endif %}
+
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('profile') }}">Profile</a></li>
+
+            <li class="nav-item">
+              <a class="btn btn-outline-glow" href="{{ url_for('logout') }}">Logout</a>
+            </li>
+
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 📄 MAIN CONTENT -->
+  <main class="content-wrapper">
+    <div class="container py-4">
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            {% for category, message in messages %}
+              <div class="toast text-bg-dark border-0 mb-2" role="alert" data-bs-delay="3500">
+                <div class="d-flex">
+                  <div class="toast-body">{{ message }}</div>
+                  <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <!-- 🔻 FOOTER (PROFESSIONAL) -->
+  <footer class="footer mt-auto py-4">
+    <div class="container text-center">
+
+      <div class="mb-2 fw-semibold text-glow">
+        <i class="bi bi-shield-lock"></i> FraudTrack
+      </div>
+
+      <div class="small text-muted mb-2">
+        Detecting fraud before it costs millions
+      </div>
+
+      <!-- Links -->
+      <div class="mb-2">
+        <a href="#" class="text-muted mx-2">Privacy Policy</a>
+        <a href="#" class="text-muted mx-2">Terms of Service</a>
+        <a href="#" class="text-muted mx-2">Contact</a>
+      </div>
+
+      <!-- Copyright -->
+      <div class="small text-muted">
+        © <span id="year"></span> FraudTrack AI. All rights reserved.
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+  <!-- Toast Init -->
+  <script>
+    document.querySelectorAll('.toast').forEach((toastEl) => {
+      const toast = new bootstrap.Toast(toastEl);
+      toast.show();
+    });
+  </script>
+
+  <!-- Dynamic Year -->
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

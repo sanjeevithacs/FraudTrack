@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <!-- Create User Section -->
+    <div class="card shadow-sm border-0 rounded-4 p-4 mb-4">
+      <h5 class="fw-bold text-primary">
+        <i class="bi bi-person-plus me-2"></i>Create New User
+      </h5>
+      <form method="post" action="{{ url_for('create_user') }}">
+        <div class="mb-3">
+          <label class="form-label fw-bold">Username</label>
+          <input name="username" class="form-control" placeholder="Enter username" required />
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">Password</label>
+          <input name="password" type="password" class="form-control" placeholder="Enter password" required />
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">Role</label>
+          <select name="role" class="form-select">
+            <option value="user">👤 User - Basic Access</option>
+            <option value="analyst">📊 Analyst - Analytics Access</option>
+            <option value="admin">⚙️ Admin - Full Control</option>
+          </select>
+        </div>
+        <button class="btn btn-primary w-100">
+          <i class="bi bi-plus-circle me-2"></i>Create User
+        </button>
+      </form>
+    </div>
+
+    <!-- Model Management Section -->
+    <div class="card shadow-sm border-0 rounded-4 p-4">
+      <h5 class="fw-bold text-primary mb-4">
+        <i class="bi bi-cpu me-2"></i>Model Management
+      </h5>
+      
+      <!-- Dataset Upload -->
+      <div class="mb-4">
+        <h6 class="fw-bold text-secondary">Upload Training Dataset</h6>
+        <form method="post" action="{{ url_for('upload_dataset') }}" enctype="multipart/form-data">
+          <input type="file" class="form-control" name="dataset" accept=".csv" required />
+          <button class="btn btn-outline-primary w-100 mt-2">
+            <i class="bi bi-upload me-2"></i>Upload Dataset
+          </button>
+        </form>
+      </div>
+      
+      <!-- Model Retraining -->
+      <div class="mb-4">
+        <h6 class="fw-bold text-secondary">Retrain Model</h6>
+        <form method="post" action="{{ url_for('retrain') }}">
+          <button class="btn btn-primary w-100" onclick="return confirm('Retraining may take a few minutes. Continue?')">
+            <i class="bi bi-arrow-repeat me-2"></i>Retrain Model
+          </button>
+        </form>
+      </div>
+      
+      <!-- Model Status -->
+      <div class="alert alert-info">
+        <i class="bi bi-info-circle me-2"></i>
+        <strong>Current Status:</strong> Model is active and ready for predictions
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <!-- User Management Section -->
+    <div class="card shadow-sm border-0 rounded-4 p-4">
+      <h5 class="fw-bold text-primary mb-4">
+        <i class="bi bi-people me-2"></i>User Management
+      </h5>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Role</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for user in users %}
+            <tr>
+              <td class="fw-bold">{{ user.username }}</td>
+              <td>
+                <span class="badge bg-{{ 'danger' if user.role == 'admin' else 'info' if user.role == 'analyst' else 'secondary' }}">
+                  {% if user.role == 'admin' %}⚙️ Admin
+                  {% elif user.role == 'analyst' %}📊 Analyst
+                  {% else %}👤 User
+                  {% endif %}
+                </span>
+              </td>
+              <td class="text-muted small">{{ user.created_at[:10] }}</td>
+              <td class="text-end">
+                {% if user.username != current_user %}
+                <form method="post" action="{{ url_for('delete_user', user_id=user.id) }}" 
+                      onsubmit="return confirm('Are you sure you want to remove {{ user.username }}?')">
+                  <button class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-trash"></i> Remove
+                  </button>
+                </form>
+                {% else %}
+                <span class="badge bg-success">Current User</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      
+      {% if users|length == 0 %}
+      <div class="text-center text-muted py-4">
+        <i class="bi bi-people fs-1 mb-3"></i>
+        <p>No users found. Create your first user above.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-4 mt-2">
+  <div class="col-12">
+    <div class="card shadow-sm border-0 rounded-4 p-4">
+      <h5 class="fw-bold text-primary mb-3">
+        <i class="bi bi-lightning-charge me-2"></i>Quick Actions
+      </h5>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-primary w-100">
+            <i class="bi bi-speedometer2 me-2"></i>Dashboard
+          </a>
+        </div>
+        <div class="col-md-3">
+          <a href="{{ url_for('dashboard') }}" class="btn btn-outline-info w-100">
+            <i class="bi bi-bar-chart me-2"></i>Analytics
+          </a>
+        </div>
+        <div class="col-md-3">
+          <a href="{{ url_for('predict') }}" class="btn btn-outline-success w-100">
+            <i class="bi bi-search me-2"></i>Test Prediction
+          </a>
+        </div>
+        <div class="col-md-3">
+          <a href="{{ url_for('download_report') }}?format=csv" class="btn btn-outline-secondary w-100">
+            <i class="bi bi-download me-2"></i>Export Data
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-12">
+    <div class="card p-4 section-glow">
+      <h3 class="fw-bold mb-1">My Claims</h3>
+      <p class="soft-text mb-0">Track the status of every claim you have submitted.</p>
+    </div>
+  </div>
+  <div class="col-12">
+    <div class="card p-4 section-glow">
+      {% if claims %}
+        <div class="table-responsive">
+          <table class="table table-dark table-striped align-middle">
+            <thead>
+              <tr>
+                <th>Submitted</th>
+                <th>Incident Type</th>
+                <th>State</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for claim in claims %}
+                <tr>
+                  <td>{{ claim.created_at }}</td>
+                  <td>{{ claim.claim_data.incident_type }}</td>
+                  <td>{{ claim.claim_data.policy_state }}</td>
+                  <td><span class="badge bg-secondary">{{ claim.status }}</span></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="soft-text mb-0">No claims submitted yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
